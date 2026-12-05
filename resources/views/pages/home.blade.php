@@ -801,7 +801,7 @@
     </section>
 
     <!-- Avail Services Via Zoogol - Get Extra (Matches Screenshot) -->
-    <section class="services-section">
+    <section class="services-section" id="services">
         <h2 class="services-title">Avail Services Via Zoogol – Get Extra</h2>
 
         <div class="services-grid">
@@ -1103,7 +1103,7 @@
                         <a href="{{ route('how-to-start') }}" class="btn-share-orange">
                             Start Shopping
                         </a>
-                        <a href="{{ route('what-is-zoogol') }}" class="btn-share-deals">
+                        <a href="{{ route('how-zoogol-works') }}" class="btn-share-deals">
                             Explore Deals
                         </a>
                     </div>

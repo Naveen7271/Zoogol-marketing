@@ -57,20 +57,6 @@ class PageNavigationTest extends TestCase
     }
 
     /**
-     * Test that the 'What is Zoogol' page loads successfully.
-     */
-    public function test_what_is_zoogol_page_loads_successfully(): void
-    {
-        $response = $this->get(route('what-is-zoogol'));
-
-        $response->assertStatus(200);
-        $response->assertSee('What is');
-        $response->assertSee('Zoogol');
-        $response->assertSee('The Dual-Engine Earning Model');
-        $response->assertSee('The Cash Flow Journey');
-    }
-
-    /**
      * Test that the 'Why Zoogol' page loads successfully.
      */
     public function test_why_zoogol_page_loads_successfully(): void
@@ -249,6 +235,8 @@ class PageNavigationTest extends TestCase
         $response->assertSee('Plumber');
         $response->assertSee('Tax Lawyer');
         $response->assertSee('Advertising');
+        $response->assertSee('images/categories-dropdown/fashion.png', false);
+        $response->assertSee('images/categories-dropdown/ac-service.png', false);
         $response->assertSee('View all categories');
     }
 
@@ -265,18 +253,46 @@ class PageNavigationTest extends TestCase
         $response->assertSee('Refer &amp; Earn', false);
         $response->assertSee('js-discover-dropdown-toggle');
         $response->assertSee('discover-dropdown-menu');
-        $response->assertSee('What is Zoogol?');
-        $response->assertSee('What Zoogol is and how you save');
         $response->assertSee('How Zoogol works');
         $response->assertSee('From first search to first cashback');
-        $response->assertSee(route('what-is-zoogol'), false);
+        $response->assertSee('About Us');
+        $response->assertSee('Our mission, vision, and three divisions');
+        $response->assertDontSee('/what-is-zoogol', false);
         $response->assertSee(route('how-zoogol-works'), false);
         $response->assertSee(route('refer-and-earn'), false);
+        $response->assertSee(route('about-us'), false);
 
-        $whatIsResponse = $this->get(route('what-is-zoogol'));
-        $whatIsResponse->assertStatus(200);
-        $whatIsResponse->assertSee('js-discover-dropdown-toggle active', false);
-        $whatIsResponse->assertSee('discover-drop-item is-current', false);
+        $howItWorksResponse = $this->get(route('how-zoogol-works'));
+        $howItWorksResponse->assertStatus(200);
+        $howItWorksResponse->assertSee('js-discover-dropdown-toggle active', false);
+        $howItWorksResponse->assertSee('discover-drop-item is-current', false);
+    }
+
+    /**
+     * Test that the About Us page loads successfully with all required sections and assets.
+     */
+    public function test_about_us_page_loads_successfully(): void
+    {
+        $response = $this->get(route('about-us'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Making every store experience more');
+        $response->assertSee('Start earning with Zoogol');
+        $response->assertSee('The purpose behind everything we do.');
+        $response->assertSee('Making Every Purchase More Valuable.');
+        $response->assertSee('A Future Where Every Purchase Creates Opportunity.');
+        $response->assertSee('Pick how you want to earn.');
+        $response->assertSee('EOE');
+        $response->assertSee('Earnflix');
+        $response->assertSee('Small Smart Start');
+        $response->assertSee('Ten parts of everyday life, one place to earn.');
+        $response->assertSee('Online shopping');
+        $response->assertSee('Bills &amp; recharges', false);
+        $response->assertSee('css/about-us.css', false);
+        $response->assertSee('js/about-us.js', false);
+        $response->assertSee('images/about-us/hero-bg.jpg', false);
+        $response->assertSee('js-discover-dropdown-toggle active', false);
+        $response->assertSee('discover-drop-item is-current', false);
     }
 
     /**

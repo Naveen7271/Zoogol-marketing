@@ -1,6 +1,6 @@
 @php
     $suffix = !empty($isSticky) ? '-sticky' : '-static';
-    $isDiscoverRoute = request()->routeIs('what-is-zoogol', 'how-zoogol-works');
+    $isDiscoverRoute = request()->routeIs('how-zoogol-works', 'about-us');
 @endphp
 <nav class="hero-navbar {{ !empty($isSticky) ? 'navbar-sticky-instance' : '' }}" aria-label="Main Navigation">
     <!-- Brand Logo -->
@@ -45,17 +45,17 @@
             </button>
 
             <div class="discover-dropdown-menu js-discover-dropdown" id="discover-dropdown{{ $suffix }}" role="menu" aria-label="Discover Zoogol">
-                <a href="{{ route('what-is-zoogol') }}"
-                   class="discover-drop-item {{ request()->routeIs('what-is-zoogol') ? 'is-current' : '' }}"
-                   role="menuitem">
-                    <span class="discover-drop-title">What is Zoogol?</span>
-                    <span class="discover-drop-desc">What Zoogol is and how you save</span>
-                </a>
                 <a href="{{ route('how-zoogol-works') }}"
                    class="discover-drop-item {{ request()->routeIs('how-zoogol-works') ? 'is-current' : '' }}"
                    role="menuitem">
                     <span class="discover-drop-title">How Zoogol works</span>
                     <span class="discover-drop-desc">From first search to first cashback</span>
+                </a>
+                <a href="{{ route('about-us') }}"
+                   class="discover-drop-item {{ request()->routeIs('about-us') ? 'is-current' : '' }}"
+                   role="menuitem">
+                    <span class="discover-drop-title">About Us</span>
+                    <span class="discover-drop-desc">Our mission, vision, and three divisions</span>
                 </a>
             </div>
         </li>
@@ -101,15 +101,15 @@
             </button>
             <ul class="mobile-discover-sub" id="mobile-discover-sub{{ $suffix }}" style="display: none; list-style: none; padding-left: 0.9rem; margin-top: 0.75rem; border-left: 2px solid rgba(250, 130, 20, 0.35); flex-direction: column; gap: 0.65rem;">
                 <li>
-                    <a href="{{ route('what-is-zoogol') }}" class="mobile-discover-link {{ request()->routeIs('what-is-zoogol') ? 'active' : '' }}">
-                        <span class="mobile-discover-title">What is Zoogol?</span>
-                        <span class="mobile-discover-desc">What Zoogol is and how you save</span>
-                    </a>
-                </li>
-                <li>
                     <a href="{{ route('how-zoogol-works') }}" class="mobile-discover-link {{ request()->routeIs('how-zoogol-works') ? 'active' : '' }}">
                         <span class="mobile-discover-title">How Zoogol works</span>
                         <span class="mobile-discover-desc">From first search to first cashback</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('about-us') }}" class="mobile-discover-link {{ request()->routeIs('about-us') ? 'active' : '' }}">
+                        <span class="mobile-discover-title">About Us</span>
+                        <span class="mobile-discover-desc">Our mission, vision, and three divisions</span>
                     </a>
                 </li>
             </ul>

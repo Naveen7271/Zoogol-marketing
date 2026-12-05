@@ -1,0 +1,654 @@
+/* =====================================================================
+   Zoogol – About Us page
+   All styles are scoped under .zg-about so they won't leak into the
+   rest of the Laravel app.
+   ===================================================================== */
+
+/* ---------- Design tokens (from Figma) ---------- */
+.zg-about {
+  --zg-orange: #ff8c00;
+  --zg-orange-hover: #e67e00;
+  --zg-orange-pressed: #cc7000;
+  --zg-brand-text: #a95300;
+  --zg-navy: #00285f;
+  --zg-text: #1f1e1e;
+  --zg-text-secondary: #6d6a69;
+  --zg-text-inverse-secondary: #b9b7b6;
+  --zg-border: #ebeaea;
+  --zg-warm: #fff9f4;
+  --zg-white: #fff;
+
+  --zg-font-heading: "Sora", system-ui, sans-serif;
+  --zg-font-body: "Urbanist", system-ui, sans-serif;
+
+  --zg-container: 1360px;
+  --zg-gutter: 40px;
+  --zg-section-y: 100px;
+
+  font-family: var(--zg-font-body);
+  color: var(--zg-text);
+  background: var(--zg-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.zg-about *,
+.zg-about *::before,
+.zg-about *::after { box-sizing: border-box; }
+
+.zg-about h1, .zg-about h2, .zg-about h3, .zg-about p, .zg-about ul { margin: 0; padding: 0; }
+.zg-about img { display: block; max-width: 100%; }
+.zg-about a { text-decoration: none; }
+.zg-about button { font: inherit; cursor: pointer; }
+
+/* ---------- Layout helpers ---------- */
+.zg-container {
+  width: 100%;
+  max-width: calc(var(--zg-container) + var(--zg-gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--zg-gutter);
+}
+
+.zg-section { padding: var(--zg-section-y) 0; background: var(--zg-white); }
+.zg-section--dark { background: var(--zg-navy); }
+
+/* ---------- Typography ---------- */
+.zg-eyebrow {
+  font-family: var(--zg-font-body);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--zg-brand-text);
+}
+
+.zg-display {
+  font-family: var(--zg-font-heading);
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 58px;
+  letter-spacing: -0.02em;
+  color: var(--zg-text);
+}
+.zg-section--dark .zg-display { color: var(--zg-white); }
+
+.zg-lead {
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--zg-text-secondary);
+}
+.zg-section--dark .zg-lead { color: var(--zg-text-inverse-secondary); }
+
+.zg-text-brand { color: var(--zg-orange); }
+
+/* Section header: centered (mission) or split left/right (divisions, mosaic) */
+.zg-section-head { display: flex; gap: 14px; margin-bottom: 64px; }
+.zg-section-head > div { display: flex; flex-direction: column; gap: 14px; }
+
+.zg-section-head--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.zg-section-head--split { justify-content: space-between; align-items: flex-end; gap: 40px; }
+.zg-section-head--split > .zg-lead { max-width: 430px; }
+.zg-display--wide { max-width: 760px; }
+
+/* ---------- Icons ---------- */
+.zg-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Button (Button/Primary) ---------- */
+.zg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--zg-orange);
+  color: var(--zg-white);
+  font-family: var(--zg-font-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color .2s ease;
+}
+.zg-btn:hover { background: var(--zg-orange-hover); }
+.zg-btn:active { background: var(--zg-orange-pressed); }
+.zg-btn:focus-visible { outline: 3px solid rgba(255, 140, 0, .45); outline-offset: 2px; }
+
+.zg-btn .zg-icon { transition: transform .2s ease; }
+.zg-btn:hover .zg-icon { transform: translateX(3px); }
+
+.zg-btn--lg { height: 52px; padding: 0 24px; font-size: 18px; line-height: 24px; }
+
+/* =====================================================================
+   1. HERO
+   ===================================================================== */
+.zg-hero {
+  position: relative;
+  min-height: 840px;
+  padding: 126px var(--zg-gutter) 0;
+  overflow: hidden;
+  background: #cfd9f4;
+}
+
+.zg-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.zg-hero__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  max-width: 840px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.zg-hero__title {
+  font-family: var(--zg-font-heading);
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 1.26;
+  letter-spacing: -0.05em;
+  text-transform: capitalize;
+  color: var(--zg-text);
+}
+
+.zg-hero__text { max-width: 813px; }
+
+/* =====================================================================
+   2. MISSION & VISION
+   ===================================================================== */
+.zg-mission {
+  display: grid;
+  grid-template-columns: 536px 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.zg-mission__image {
+  width: 100%;
+  height: 648px;
+  object-fit: cover;
+  border-radius: 24px;
+}
+
+.zg-mission__cards { display: flex; flex-direction: column; gap: 24px; }
+
+.zg-mv-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 24px;
+  background: var(--zg-white);
+  border: 2px solid var(--zg-border);
+  border-radius: 24px;
+}
+.zg-mv-card--warm { background: var(--zg-warm); }
+
+.zg-mv-card__top { display: flex; align-items: center; justify-content: space-between; }
+.zg-mv-card__label { display: flex; align-items: center; gap: 16px; }
+
+.zg-mv-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--zg-orange);
+}
+.zg-mv-card__icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--zg-white);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.zg-mv-card__num {
+  font-family: var(--zg-font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--zg-brand-text);
+}
+
+.zg-mv-card__title {
+  font-family: var(--zg-font-heading);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36px;
+  letter-spacing: -0.005em;
+  color: #000;
+  margin-bottom: 8px;
+}
+
+.zg-mv-card__text { font-size: 16px; line-height: 26px; color: #000; }
+
+/* ---------- Video card ---------- */
+.zg-video {
+  position: relative;
+  height: 600px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f7f1e8;
+}
+
+.zg-video__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.zg-video__big-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 140, 0, .17);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .1));
+  transition: transform .2s ease, opacity .2s ease;
+}
+.zg-video__big-play:hover { transform: translate(-50%, -50%) scale(1.08); }
+
+.zg-video__big-play-inner {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--zg-orange);
+}
+.zg-video__big-play svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--zg-white);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.zg-video.is-playing .zg-video__big-play { opacity: 0; pointer-events: none; }
+
+.zg-video__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, .22);
+}
+
+.zg-video__controls { display: flex; align-items: center; justify-content: space-between; }
+.zg-video__controls-left { display: flex; align-items: center; gap: 12px; }
+
+.zg-video__btn {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.zg-video__btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--zg-white);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.zg-video__icon-play { stroke: #f4882d !important; }
+.zg-video__icon-pause { display: none; stroke: #f4882d !important; }
+.zg-video.is-playing .zg-video__icon-play { display: none; }
+.zg-video.is-playing .zg-video__icon-pause { display: block; }
+.zg-video.is-muted [data-video-mute] { opacity: .5; }
+
+.zg-video__track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .6);
+  cursor: pointer;
+}
+.zg-video__progress {
+  position: relative;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: #f4882d;
+}
+/* Scrubber handle */
+.zg-video__progress::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f4882d;
+  box-shadow: 0 6px 16px rgba(201, 106, 47, .2);
+}
+
+.zg-video__time {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Poppins", var(--zg-font-body);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--zg-text);
+}
+
+/* =====================================================================
+   3. THREE DIVISIONS – hover accordion
+   Active panel grows (720px), others stay narrow (300px).
+   ===================================================================== */
+.zg-divisions {
+  display: flex;
+  gap: 20px;
+  height: 620px;
+}
+
+.zg-division {
+  position: relative;
+  flex: 1 1 0;              /* collapsed  ≈ 300px */
+  min-width: 0;
+  border-radius: 36px;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  transition: flex-grow .5s cubic-bezier(.4, 0, .2, 1);
+}
+.zg-division.is-active { flex-grow: 2.4; cursor: default; }  /* expanded ≈ 720px */
+.zg-division:focus-visible { box-shadow: 0 0 0 3px var(--zg-orange); }
+
+.zg-division__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.zg-division:hover .zg-division__img { transform: scale(1.03); }
+
+/* Dark gradient at the bottom so text is readable */
+.zg-division::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 420px;
+  background: linear-gradient(to bottom, rgba(31, 30, 30, 0), rgba(31, 30, 30, .86));
+  pointer-events: none;
+}
+
+.zg-division__num {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--zg-orange);
+  color: var(--zg-white);
+  font-family: var(--zg-font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.zg-division__body {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--zg-white);
+}
+
+/* Collapsed text */
+.zg-division__title {
+  font-family: var(--zg-font-heading);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: -0.005em;
+  transition: font-size .3s ease;
+}
+.zg-division__desc {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Expanded text */
+.zg-division.is-active .zg-division__title {
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+}
+.zg-division.is-active .zg-division__desc {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--zg-border);
+}
+
+/* Extra content (chips + button) only visible on the active panel */
+.zg-division__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -12px;        /* cancels the flex gap while hidden */
+  transition: grid-template-rows .4s ease, opacity .3s ease, margin-top .4s ease;
+}
+.zg-division__more-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.zg-division.is-active .zg-division__more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+  transition-delay: .15s;
+}
+
+.zg-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+.zg-chips li {
+  padding: 7px 14px;
+  border: 1.5px solid var(--zg-white);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 18px;
+}
+
+/* =====================================================================
+   4. EVERYDAY SPENDING – category mosaic
+   ===================================================================== */
+.zg-mosaic { display: flex; flex-direction: column; gap: 20px; }
+
+.zg-mosaic__row { display: grid; gap: 20px; }
+.zg-mosaic__row--1 { grid-template-columns: 560fr 360fr 400fr; grid-auto-rows: 300px; }
+.zg-mosaic__row--2 { grid-template-columns: 300fr 400fr 300fr 300fr; grid-auto-rows: 260px; }
+.zg-mosaic__row--3 { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 260px; }
+
+.zg-tile {
+  position: relative;
+  display: block;
+  border-radius: 32px;
+  overflow: hidden;
+  color: var(--zg-white);
+}
+.zg-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s ease;
+}
+.zg-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 170px;
+  background: linear-gradient(to bottom, rgba(31, 30, 30, 0), rgba(31, 30, 30, .62));
+  pointer-events: none;
+}
+
+.zg-tile__label {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 1;
+  font-family: var(--zg-font-heading);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.zg-tile__arrow {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--zg-white);
+  color: var(--zg-text);
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+
+.zg-tile:hover img { transform: scale(1.05); }
+.zg-tile:hover .zg-tile__arrow { background: var(--zg-orange); color: var(--zg-white); transform: rotate(-45deg); }
+.zg-tile:focus-visible { outline: 3px solid var(--zg-orange); outline-offset: 3px; }
+
+/* =====================================================================
+   RESPONSIVE
+   ===================================================================== */
+@media (max-width: 1200px) {
+  .zg-mission { grid-template-columns: 2fr 3fr; }
+  .zg-hero__title { font-size: 52px; }
+}
+
+@media (max-width: 1024px) {
+  .zg-about { --zg-gutter: 24px; --zg-section-y: 72px; }
+
+  .zg-display { font-size: 40px; line-height: 48px; }
+  .zg-hero { min-height: 720px; padding-top: 96px; }
+  .zg-hero__title { font-size: 44px; }
+
+  .zg-section-head--split { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 40px; }
+
+  .zg-mission { grid-template-columns: 1fr; }
+  .zg-mission__image { height: 520px; }
+
+  .zg-video { height: 460px; }
+
+  /* Divisions stack vertically – every panel shows full content */
+  .zg-divisions { flex-direction: column; height: auto; }
+  .zg-division { flex: none; height: 440px; cursor: default; }
+  .zg-division .zg-division__more { grid-template-rows: 1fr; opacity: 1; margin-top: 0; }
+  .zg-division .zg-division__title { font-weight: 700; font-size: 28px; line-height: 36px; }
+  .zg-division .zg-division__desc { font-weight: 400; font-size: 18px; line-height: 28px; color: var(--zg-border); }
+
+  .zg-mosaic__row--1,
+  .zg-mosaic__row--2,
+  .zg-mosaic__row--3 { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 240px; }
+  .zg-mosaic__row--1 > :first-child,
+  .zg-mosaic__row--3 > :last-child { grid-column: span 2; }
+}
+
+@media (max-width: 640px) {
+  .zg-about { --zg-gutter: 16px; --zg-section-y: 56px; }
+
+  .zg-display { font-size: 30px; line-height: 38px; letter-spacing: -0.01em; }
+  .zg-lead { font-size: 17px; line-height: 26px; }
+
+  .zg-hero { min-height: 620px; padding-top: 64px; }
+  .zg-hero__title { font-size: 34px; letter-spacing: -0.03em; }
+  .zg-btn--lg { height: 48px; padding: 0 20px; font-size: 16px; }
+
+  .zg-section-head--center { margin-bottom: 36px; }
+  .zg-mission { gap: 24px; margin-bottom: 36px; }
+  .zg-mission__image { height: 400px; }
+  .zg-mv-card { gap: 24px; }
+  .zg-mv-card__title { font-size: 22px; line-height: 30px; }
+
+  .zg-video { height: 240px; border-radius: 16px; }
+  .zg-video__bar { padding: 10px 14px; }
+
+  .zg-division { height: 400px; border-radius: 24px; }
+
+  .zg-mosaic, .zg-mosaic__row { gap: 12px; }
+  .zg-mosaic__row--1,
+  .zg-mosaic__row--2,
+  .zg-mosaic__row--3 { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+  .zg-mosaic__row--1 > :first-child,
+  .zg-mosaic__row--3 > :last-child { grid-column: auto; }
+  .zg-tile { border-radius: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zg-about *, .zg-about *::before, .zg-about *::after { transition: none !important; }
+}

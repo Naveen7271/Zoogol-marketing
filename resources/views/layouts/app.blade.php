@@ -55,7 +55,7 @@
                     <h4>Navigation</h4>
                     <ul class="footer-links-list">
                         <li><a href="{{ route('home') }}">Categories</a></li>
-                        <li><a href="{{ route('what-is-zoogol') }}">What is ZOOGOL</a></li>
+                        <li><a href="{{ route('about-us') }}">About Us</a></li>
                         <li><a href="{{ route('why-zoogol') }}">Why ZOOGOL</a></li>
                         <li><a href="{{ route('how-to-start') }}">HOW TO START</a></li>
                         <li><a href="{{ route('privacy-policy') }}">Privacy Policy</a></li>

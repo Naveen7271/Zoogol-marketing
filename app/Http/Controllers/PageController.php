@@ -15,14 +15,6 @@ class PageController extends Controller
     }
 
     /**
-     * Show the "What is Zoogol" explanatory page.
-     */
-    public function whatIsZoogol(): View
-    {
-        return view('pages.what-is-zoogol');
-    }
-
-    /**
      * Show the "Why Zoogol" advantages and comparison page.
      */
     public function whyZoogol(): View
@@ -70,6 +62,14 @@ class PageController extends Controller
     public function referAndEarn(): View
     {
         return view('pages.refer-and-earn');
+    }
+
+    /**
+     * Show the "About Us" page.
+     */
+    public function aboutUs(): View
+    {
+        return view('pages.about-us');
     }
 
     /**
