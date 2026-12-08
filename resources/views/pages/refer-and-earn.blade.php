@@ -20,7 +20,7 @@
                         Invite friends to Zoogol and turn their shopping into extra savings and real rewards for you.
                     </p>
                     <div class="refer-hero-cta">
-                        <a href="{{ route('how-to-start') }}#quick-register" class="btn-refer-primary"
+                        <a href="{{ config('services.zoogol.register_url') }}" class="btn-refer-primary"
                             id="btn-start-referring">
                             <span>Start Referring Now</span>
                             <svg class="btn-arrow-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"

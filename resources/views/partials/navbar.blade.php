@@ -68,8 +68,8 @@
 
     <!-- Right Action Buttons -->
     <div class="hero-nav-actions">
-        <a href="{{ route('how-to-start') }}#login" class="btn-pill-login">Login</a>
-        <a href="{{ route('how-to-start') }}#quick-register" class="btn-pill-signup">Signup</a>
+        <a href="{{ config('services.zoogol.login_url') }}" class="btn-pill-login">Login</a>
+        <a href="{{ config('services.zoogol.register_url') }}" class="btn-pill-signup">Signup</a>
         <button class="mobile-nav-btn js-mobile-toggle" id="mobile-toggle{{ $suffix }}" data-target="mobile-nav{{ $suffix }}" aria-label="Toggle navigation">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -116,8 +116,8 @@
         </li>
         <li><a href="{{ route('refer-and-earn') }}" class="hero-nav-link {{ request()->routeIs('refer-and-earn') ? 'active' : '' }}">Refer &amp; Earn</a></li>
         <li style="display: flex; gap: 0.75rem; margin-top: 0.5rem;">
-            <a href="{{ route('how-to-start') }}#login" class="btn-pill-login" style="flex: 1; text-align: center;">Login</a>
-            <a href="{{ route('how-to-start') }}#quick-register" class="btn-pill-signup" style="flex: 1; text-align: center;">Signup</a>
+            <a href="{{ config('services.zoogol.login_url') }}" class="btn-pill-login" style="flex: 1; text-align: center;">Login</a>
+            <a href="{{ config('services.zoogol.register_url') }}" class="btn-pill-signup" style="flex: 1; text-align: center;">Signup</a>
         </li>
     </ul>
 </div>

@@ -22,7 +22,7 @@
         Zoogol is an Earnings Platform that make your everyday shopping count. Explore exciting offers,
         enjoy cashback and turn the way you shop into an opportunity to earn more.
       </p>
-      <a href="{{ route('how-to-start') }}#quick-register" class="zg-btn zg-btn--lg">
+      <a href="{{ config('services.zoogol.register_url') }}" class="zg-btn zg-btn--lg">
         Start earning with Zoogol
         <svg class="zg-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.17 10h11.66M10 4.17 15.83 10 10 15.83"/></svg>
       </a>
@@ -182,7 +182,7 @@
             <p class="zg-division__desc">Start your own business</p>
             <div class="zg-division__more">
               <div class="zg-division__more-inner">
-                <a href="{{ route('how-to-start') }}#quick-register" class="zg-btn">
+                <a href="{{ config('services.zoogol.register_url') }}" class="zg-btn">
                   Explore Small Smart Start
                   <svg class="zg-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.17 10h11.66M10 4.17 15.83 10 10 15.83"/></svg>
                 </a>

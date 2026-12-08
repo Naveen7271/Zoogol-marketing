@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'zoogol' => [
+        'login_url' => env('ZOOGOL_LOGIN_URL', 'https://app.zoogol.in/login'),
+        'register_url' => env('ZOOGOL_REGISTER_URL', 'https://app.zoogol.in/register'),
+    ],
+
 ];

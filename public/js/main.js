@@ -258,38 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Signup Simulation Modal
-  const signupForm = document.getElementById('signup-form');
-  const modalOverlay = document.getElementById('signup-modal');
-  const closeModalBtn = document.getElementById('close-modal-btn');
-
-  if (signupForm && modalOverlay) {
-    signupForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById('signup-name');
-      const userName = nameInput && nameInput.value ? nameInput.value : 'Shopper';
-      const welcomeName = document.getElementById('welcome-user-name');
-      if (welcomeName) {
-        welcomeName.textContent = userName;
-      }
-      modalOverlay.classList.add('open');
-      signupForm.reset();
-    });
-  }
-
-  if (closeModalBtn && modalOverlay) {
-    closeModalBtn.addEventListener('click', () => {
-      modalOverlay.classList.remove('open');
-    });
-  }
-
-  if (modalOverlay) {
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) {
-        modalOverlay.classList.remove('open');
-      }
-    });
-  }
   // Category Carousel Arrows
   const catCarousel = document.getElementById('categories-carousel');
   const catPrevBtn = document.getElementById('cat-prev-btn');

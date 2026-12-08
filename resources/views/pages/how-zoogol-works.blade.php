@@ -26,7 +26,7 @@
                         Shop across 300+ websites and 500+ local stores, get cashback everytime plus earn moneyback and profits.
                     </p>
                     <div class="hzw-hero-cta">
-                        <a href="{{ route('how-to-start') }}#quick-register" class="btn-hzw-primary" id="btn-hzw-start-saving">
+                        <a href="{{ config('services.zoogol.register_url') }}" class="btn-hzw-primary" id="btn-hzw-start-saving">
                             <span>Start saving with Zoogol</span>
                             <svg class="btn-arrow-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -502,7 +502,7 @@
                     </div>
 
                     <div class="hzw-partners-actions">
-                        <a href="{{ route('how-to-start') }}#quick-register" class="btn-hzw-primary">Apply as a partner</a>
+                        <a href="{{ config('services.zoogol.register_url') }}" class="btn-hzw-primary">Apply as a partner</a>
                         <a href="{{ route('refer-and-earn') }}" class="btn-hzw-outline">Learn more</a>
                     </div>
                 </div>
@@ -551,9 +551,9 @@
 
             <div class="hzw-cta-auth-row">
                 <span class="hzw-cta-auth-prompt">New to Zoogol?</span>
-                <a href="{{ route('how-to-start') }}#quick-register" class="hzw-cta-signup-pill">Sign up</a>
+                <a href="{{ config('services.zoogol.register_url') }}" class="hzw-cta-signup-pill">Sign up</a>
                 <span class="hzw-cta-auth-or">or</span>
-                <a href="{{ route('how-to-start') }}#login" class="hzw-cta-login-link">Log in</a>
+                <a href="{{ config('services.zoogol.login_url') }}" class="hzw-cta-login-link">Log in</a>
             </div>
 
             <ul class="hzw-cta-checks" aria-label="Zoogol guarantees">

@@ -16,7 +16,7 @@
                 Follow this simple 4-step onboarding roadmap to activate your free account, shop at top brands, withdraw real cash into your bank account, and unlock passive referral earnings.
             </p>
             <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="#quick-register" class="btn btn-primary btn-lg">
+                <a href="{{ config('services.zoogol.register_url') }}" class="btn btn-primary btn-lg">
                     Join Free Right Now
                 </a>
                 <a href="#faq-section" class="btn btn-secondary btn-lg">
@@ -117,82 +117,40 @@
                     <p style="color: var(--text-muted); font-size: 0.9375rem;">Unlock continuous passive income whenever friends in your network make everyday purchases.</p>
                 </div>
             </div>
-            <a href="#quick-register" class="btn btn-emerald btn-sm">
+            <a href="{{ config('services.zoogol.register_url') }}" class="btn btn-emerald btn-sm">
                 Get Your Referral Link
             </a>
         </div>
     </div>
 </section>
 
-<!-- Quick Registration Interactive Simulation Form -->
+<!-- Quick Registration Call-to-Action -->
 <section class="section" id="quick-register">
     <div class="container">
         <div class="section-header">
             <span class="badge badge-glow">Instant Access</span>
             <h2 class="section-title">Join Zoogol in 30 Seconds</h2>
             <p class="section-subtitle">
-                Fill in your details below to activate your free lifetime membership and begin earning real cashback on 500+ top brands.
+                Activate your free lifetime membership on the Zoogol app and begin earning real cashback on 500+ top brands.
             </p>
         </div>
 
-        <div class="signup-card">
-            <form id="signup-form">
-                <div class="form-group">
-                    <label class="form-label" for="signup-name">Full Name</label>
-                    <input type="text" id="signup-name" class="form-control" placeholder="e.g. Ramesh Patel" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="signup-email">Email Address</label>
-                    <input type="email" id="signup-email" class="form-control" placeholder="name@example.com" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="signup-mobile">Mobile Number</label>
-                    <input type="tel" id="signup-mobile" class="form-control" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="signup-ref">Referral Code (Optional)</label>
-                    <input type="text" id="signup-ref" class="form-control" placeholder="Enter friend's referral code or leave empty" value="ZOOGOLVIP">
-                </div>
-
-                <div style="margin: 1.5rem 0 1rem; display: flex; align-items: flex-start; gap: 0.75rem;">
-                    <input type="checkbox" id="terms-agree" checked required style="margin-top: 0.25rem; accent-color: var(--primary);">
-                    <label for="terms-agree" style="font-size: 0.8125rem; color: var(--text-muted);">
-                        I agree to Zoogol's Free Terms & Privacy Policy. 100% free lifetime membership with zero hidden fees.
-                    </label>
-                </div>
-
-                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
-                    Create Free Account & Start Earning
-                </button>
-            </form>
+        <div class="signup-card" style="text-align: center;">
+            <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6;">
+                100% free lifetime membership with zero hidden fees.
+            </p>
+            <a href="{{ config('services.zoogol.register_url') }}" class="btn btn-primary btn-lg" style="width: 100%; display: inline-flex; justify-content: center;">
+                Create Free Account &amp; Start Earning
+            </a>
+            <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 1.25rem;">
+                Already have an account?
+                <a href="{{ config('services.zoogol.login_url') }}" style="color: var(--primary); font-weight: 600; text-decoration: underline;">
+                    Log in
+                </a>
+            </p>
         </div>
     </div>
 </section>
-
-<!-- Registration Success Modal Simulation -->
-<div class="modal-overlay" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-content">
-        <div style="font-size: 3.5rem; margin-bottom: 1rem;">🎉</div>
-        <h3 id="modal-title" style="font-size: 1.75rem; font-weight: 800; color: var(--text-white); margin-bottom: 0.5rem;">
-            Welcome to Zoogol, <span id="welcome-user-name" style="color: #34d399;">Shopper</span>!
-        </h3>
-        <p style="color: var(--text-muted); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 1.5rem;">
-            Your free lifetime membership has been activated. A bonus credit has been initiated in your demo portfolio, and your custom referral link is ready.
-        </p>
-
-        <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid var(--border-emerald); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1.5rem;">
-            <div style="font-size: 0.8125rem; color: var(--text-muted);">Starter Welcome Bonus</div>
-            <div style="font-size: 1.5rem; font-weight: 800; color: #34d399;">₹50.00 Added</div>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="close-modal-btn" style="width: 100%;">
-            Explore Partner Brands Now
-        </button>
-    </div>
-</div>
 
 <!-- FAQ Accordion Section -->
 <section class="section" id="faq-section" style="background: rgba(17, 24, 39, 0.4); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
@@ -281,7 +239,7 @@
                 Join the smart shopper community and unlock continuous cash benefits on everything you purchase online.
             </p>
             <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="#quick-register" class="btn btn-primary btn-lg">
+                <a href="{{ config('services.zoogol.register_url') }}" class="btn btn-primary btn-lg">
                     Join Free Now
                 </a>
                 <a href="{{ route('home') }}" class="btn btn-secondary btn-lg">
